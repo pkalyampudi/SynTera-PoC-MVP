@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthetic-People.ai - Real insights. Synthetic people.</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="container nav__container">
+            <div class="nav__brand">
+                <h3>Synthetic-People.ai</h3>
+            </div>
+            <div class="nav__menu">
+                <button class="btn btn--primary" id="loginBtn">Login</button>
+                <button class="btn btn--secondary" id="registerBtn">Sign Up</button>
+            </div>
+            <div class="nav__user hidden" id="userNav">
+                <span id="userName">Welcome, User</span>
+                <button class="btn btn--outline" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <main id="landingPage" class="page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero__content">
+                    <h1 class="hero__title">Real insights. Synthetic people. A new paradigm in consumer research</h1>
+                    <p class="hero__subtitle">Transform your market research with AI-powered synthetic personas that provide accurate, instant insights without the traditional limitations.</p>
+                    <div class="hero__actions">
+                        <button class="btn btn--primary btn--lg" id="getStartedBtn">Get Started Free</button>
+                        <button class="btn btn--outline btn--lg" id="learnMoreBtn">Learn More</button>
+                    </div>
+                    
+                    <!-- Quick chat starter -->
+                    <div class="chat-starter" style="margin-top:18px;">
+                        <label for="quickQuestion">Ask a question to get started</label>
+                        <input type="text" id="quickQuestion" class="form-control" placeholder="I want to start an ice cream shop">
+                        <div style="margin-top:8px;">
+                            <button class="btn btn--primary" id="askBtn">Ask</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero__image">
+                    <!-- Use project image for architecture diagram -->
+                    <img src="SynTeraImage.jpeg" alt="Architecture diagram" class="hero__img" style="max-width:60%;height:auto;" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Statement -->
+        <section class="problem">
+            <div class="container">
+                <h2 class="problem__title">Traditional Consumer Research is Broken</h2>
+                <div class="problem__grid">
+                    <div class="problem__item">
+                        <div class="problem__icon">⏰</div>
+                        <h3>Slow</h3>
+                        <p>Weeks or months to get results from traditional surveys and focus groups</p>
+                    </div>
+                    <div class="problem__item">
+                        <div class="problem__icon">📊</div>
+                        <h3>Static</h3>
+                        <p>Limited ability to adapt questions or explore different scenarios dynamically</p>
+                    </div>
+                    <div class="problem__item">
+                        <div class="problem__icon">💰</div>
+                        <h3>Expensive</h3>
+                        <p>High costs for recruiting participants and conducting research</p>
+                    </div>
+                    <div class="problem__item">
+                        <div class="problem__icon">❓</div>
+                        <h3>Reliability Issues</h3>
+                        <p>Small sample sizes and response bias affect data quality</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution -->
+        <section class="solution">
+            <div class="container">
+                <h2 class="solution__title">Our Solution: AI-Powered Synthetic Personas</h2>
+                <div class="solution__grid">
+                    <div class="solution__item">
+                        <div class="solution__number">1</div>
+                        <h3>Instant Results</h3>
+                        <p>Get consumer insights in minutes, not months</p>
+                    </div>
+                    <div class="solution__item">
+                        <div class="solution__number">2</div>
+                        <h3>Cost Effective</h3>
+                        <p>90% reduction in research costs compared to traditional methods</p>
+                    </div>
+                    <div class="solution__item">
+                        <div class="solution__number">3</div>
+                        <h3>Scalable</h3>
+                        <p>Generate thousands of diverse personas representing any target market</p>
+                    </div>
+                    <div class="solution__item">
+                        <div class="solution__number">4</div>
+                        <h3>Accurate</h3>
+                        <p>AI models trained on real consumer data for reliable predictions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section class="pricing">
+            <div class="container">
+                <h2 class="pricing__title">Choose Your Plan</h2>
+                <div class="pricing__grid" id="pricingGrid">
+                    <!-- Pricing tiers will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="container">
+                <h2 class="testimonials__title">What Our Customers Say</h2>
+                <div class="testimonials__grid">
+                    <div class="testimonial">
+                        <p>"Synthetic-People.ai cut our research time by 80% while providing more accurate insights than traditional methods."</p>
+                        <div class="testimonial__author">
+                            <strong>Sarah Johnson</strong>
+                            <span>Head of Research, TechCorp</span>
+                        </div>
+                    </div>
+                    <div class="testimonial">
+                        <p>"The personas are incredibly detailed and realistic. It's like having access to thousands of real consumers instantly."</p>
+                        <div class="testimonial__author">
+                            <strong>Michael Chen</strong>
+                            <span>Marketing Director, StartupXYZ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login/Register Modal -->
+    <div class="modal hidden" id="authModal">
+        <div class="modal__content">
+            <button class="modal__close" id="closeAuthModal">&times;</button>
+            
+            <!-- Login Form -->
+            <div class="auth-form" id="loginForm">
+                <h2>Login to Your Account</h2>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                </form>
+                <p class="auth-switch">Don't have an account? <button id="showRegister">Sign up</button></p>
+            </div>
+
+            <!-- Register Form -->
+            <div class="auth-form hidden" id="registerForm">
+                <h2>Create Your Account</h2>
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Company</label>
+                        <input type="text" class="form-control" id="registerCompany">
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Sign Up</button>
+                </form>
+                <p class="auth-switch">Already have an account? <button id="showLogin">Login</button></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <main id="dashboardPage" class="page hidden">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Dashboard</h1>
+                <div class="dashboard-actions">
+                    <button class="btn btn--primary" id="createPersonaBtn">Create Persona</button>
+                    <button class="btn btn--secondary" id="createSurveyBtn">New Survey</button>
+                </div>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>Total Personas</h3>
+                    <div class="stat-number" id="totalPersonas">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Surveys</h3>
+                    <div class="stat-number" id="activeSurveys">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Responses</h3>
+                    <div class="stat-number" id="totalResponses">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>This Month</h3>
+                    <div class="stat-number" id="monthlyInsights">0</div>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-section">
+                    <h2>Your Personas</h2>
+                    <div class="persona-grid" id="personaGrid">
+                        <!-- Personas will be populated by JavaScript -->
+                    </div>
+                    <div style="margin-top:12px;">
+                        <h4>Import Personas (CSV)</h4>
+                        <input type="file" id="personaCsvFile" accept=".csv" />
+                        <button class="btn btn--primary" id="importPersonasBtn">Import CSV</button>
+                        <div id="importStatus" style="margin-top:8px;font-size:13px;color:#27475f;"></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h2>Recent Surveys</h2>
+                    <div class="survey-list" id="surveyList">
+                        <!-- Surveys will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Persona Builder -->
+    <main id="personaBuilderPage" class="page hidden">
+        <div class="container">
+            <div class="builder-header">
+                <h1>Create New Persona</h1>
+                <button class="btn btn--outline" id="backToDashboard">← Back to Dashboard</button>
+            </div>
+
+            <div class="builder-progress">
+                <div class="progress-step active" data-step="1">Demographics</div>
+                <div class="progress-step" data-step="2">Psychographics</div>
+                <div class="progress-step" data-step="3">Behavioral</div>
+                <div class="progress-step" data-step="4">Other</div>
+            </div>
+
+            <div class="builder-content">
+                <div class="builder-form">
+                    <!-- Step 1: Demographics -->
+                    <div class="form-step active" id="step1">
+                        <h2>Demographics</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Persona Name *</label>
+                                <input type="text" class="form-control" id="personaName" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Age Range *</label>
+                                <select class="form-control" id="ageRange" required>
+                                    <option value="">Select age range</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Gender *</label>
+                                <select class="form-control" id="gender" required>
+                                    <option value="">Select gender</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Country *</label>
+                                <select class="form-control" id="country" required>
+                                    <option value="">Select country</option>
+                                    <option value="India">India</option>
+                                    <option value="United States">United States</option>
+                                    <option value="United Kingdom">United Kingdom</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Income Range *</label>
+                                <select class="form-control" id="income" required>
+                                    <option value="">Select income range</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Education *</label>
+                                <select class="form-control" id="education" required>
+                                    <option value="">Select education</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Occupation *</label>
+                                <select class="form-control" id="occupation" required>
+                                    <option value="">Select occupation</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Psychographics -->
+                    <div class="form-step" id="step2">
+                        <h2>Psychographic Traits</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Lifestyle</label>
+                                <div class="checkbox-group" id="lifestyleOptions"></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Values</label>
+                                <div class="checkbox-group" id="valuesOptions"></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Personality Traits</label>
+                                <div class="checkbox-group" id="personalityOptions"></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Interests</label>
+                                <div class="checkbox-group" id="interestsOptions"></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Motivations</label>
+                                <div class="checkbox-group" id="motivationsOptions"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Behavioral -->
+                    <div class="form-step" id="step3">
+                        <h2>Behavioral Traits</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Decision Making Style</label>
+                                <div class="checkbox-group" id="decisionMakingOptions"></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Purchase Frequency</label>
+                                <div class="checkbox-group" id="purchaseFrequencyOptions"></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Purchase Channels</label>
+                                <div class="checkbox-group" id="purchaseChannelsOptions"></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Price Sensitivity</label>
+                                <div class="checkbox-group" id="priceSensitivityOptions"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Other -->
+                    <div class="form-step" id="step4">
+                        <h2>Additional Characteristics</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Communication Style</label>
+                                <select class="form-control" id="communicationStyle">
+                                    <option value="">Select style</option>
+                                    <option value="Direct">Direct</option>
+                                    <option value="Diplomatic">Diplomatic</option>
+                                    <option value="Casual">Casual</option>
+                                    <option value="Formal">Formal</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Social Networks</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" value="Facebook"> Facebook</label>
+                                    <label><input type="checkbox" value="Instagram"> Instagram</label>
+                                    <label><input type="checkbox" value="Twitter"> Twitter</label>
+                                    <label><input type="checkbox" value="LinkedIn"> LinkedIn</label>
+                                    <label><input type="checkbox" value="YouTube"> YouTube</label>
+                                    <label><input type="checkbox" value="TikTok"> TikTok</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Shopping Websites</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" value="Amazon"> Amazon</label>
+                                    <label><input type="checkbox" value="Flipkart"> Flipkart</label>
+                                    <label><input type="checkbox" value="Myntra"> Myntra</label>
+                                    <label><input type="checkbox" value="Nykaa"> Nykaa</label>
+                                    <label><input type="checkbox" value="Swiggy"> Swiggy</label>
+                                    <label><input type="checkbox" value="Zomato"> Zomato</label>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">Additional Notes</label>
+                                <textarea class="form-control" id="additionalNotes" rows="4" placeholder="Any other relevant characteristics..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="builder-preview">
+                    <h3>Persona Preview</h3>
+                    <div class="preview-card" id="personaPreview">
+                        <h4 id="previewName">Persona Name</h4>
+                        <div class="preview-section">
+                            <h5>Demographics</h5>
+                            <p id="previewDemographics">Complete the form to see preview</p>
+                        </div>
+                        <div class="preview-section">
+                            <h5>Traits</h5>
+                            <p id="previewTraits">-</p>
+                        </div>
+                        <div class="preview-section">
+                            <h5>Behavior</h5>
+                            <p id="previewBehavior">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="builder-actions">
+                <button class="btn btn--outline" id="prevStep" disabled>Previous</button>
+                <button class="btn btn--primary" id="nextStep">Next</button>
+                <button class="btn btn--primary hidden" id="savePersona">Save Persona</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Survey Builder -->
+    <main id="surveyBuilderPage" class="page hidden">
+        <div class="container">
+            <div class="builder-header">
+                <h1>Create New Survey</h1>
+                <button class="btn btn--outline" id="backToDashboardFromSurvey">← Back to Dashboard</button>
+            </div>
+
+            <div class="survey-form">
+                <div class="form-group">
+                    <label class="form-label">Survey Title</label>
+                    <input type="text" class="form-control" id="surveyTitle" placeholder="Enter survey title">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" id="surveyDescription" rows="3" placeholder="Brief description of the survey"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Target Personas</label>
+                    <div id="personaSelection" class="persona-selection">
+                        <!-- Will be populated with available personas -->
+                    </div>
+                </div>
+
+                <div class="questions-section">
+                    <h3>Survey Questions</h3>
+                    <div id="questionsList">
+                        <!-- Questions will be added here -->
+                    </div>
+                    <button class="btn btn--secondary" id="addQuestion">Add Question</button>
+                </div>
+
+                <div class="survey-actions">
+                    <button class="btn btn--primary" id="saveSurvey">Create Survey</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Survey Results -->
+    <main id="surveyResultsPage" class="page hidden">
+        <div class="container">
+            <div class="results-header">
+                <h1 id="surveyResultsTitle">Survey Results</h1>
+                <button class="btn btn--outline" id="backToDashboardFromResults">← Back to Dashboard</button>
+            </div>
+
+            <div class="results-stats">
+                <div class="stat-card">
+                    <h3>Total Responses</h3>
+                    <div class="stat-number" id="surveyResponses">156</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Completion Rate</h3>
+                    <div class="stat-number" id="completionRate">87%</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Time</h3>
+                    <div class="stat-number" id="averageTime">4.2m</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Satisfaction</h3>
+                    <div class="stat-number" id="satisfaction">8.3/10</div>
+                </div>
+            </div>
+
+            <div class="results-content">
+                <div class="chart-section">
+                    <h3>Response Distribution</h3>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="responseChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <h3>Persona Breakdown</h3>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="personaChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="insights-section">
+                    <h3>Key Insights</h3>
+                    <div class="insights-list">
+                        <div class="insight-item">
+                            <strong>High engagement:</strong> 87% completion rate indicates strong survey relevance
+                        </div>
+                        <div class="insight-item">
+                            <strong>Quick responses:</strong> Average 4.2 minutes suggests clear, concise questions
+                        </div>
+                        <div class="insight-item">
+                            <strong>Positive feedback:</strong> 8.3/10 satisfaction score from synthetic personas
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="export-actions">
+                <button class="btn btn--primary" id="exportData">Export Results</button>
+                <button class="btn btn--secondary" id="shareResults">Share Results</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+{
+  "concept_analysis": {
+    "company_name": "Synthetic-people.ai",
+    "tagline": "Real insights. Synthetic people. A new paradigm in consumer research",
+    "problem_statement": {
+      "slow": "Takes weeks or months for surveys",
+      "static": "Can't test 100s of 'what ifs' and iterate",
+      "expensive": "Restricted to whoever can afford",
+      "reliability": "Survey bias, Fatigue, Sample representation"
+    },
+    "solution_points": [
+      "AI-generated synthetic population that evolves in real time",
+      "Insights in minutes NOT months",
+      "Most cost-effective solution - millions of personas at fraction of cost",
+      "Scale and coverage from New York to New Delhi without fieldwork",
+      "Always available 24-7-365"
+    ],
+    "target_markets": {
+      "phase_1": {
+        "incubators_b_schools": [
+          "HoDs",
+          "Entrepreneurship cells"
+        ],
+        "b2c_enterprise": [
+          "CMOs",
+          "Product development teams"
+        ]
+      },
+      "phase_2": {
+        "msme": [
+          "Startup founders",
+          "Family-run business"
+        ],
+        "consulting_agencies": [
+          "Practice heads",
+          "Principals"
+        ],
+        "ecommerce": [
+          "Marketplace management",
+          "Seller growth teams"
+        ]
+      }
+    },
+    "market_size": {
+      "global_market_research": "140 Billion USD (2024)",
+      "quantitative_qualitative": "76 Billion USD",
+      "adoption_stats": {
+        "synthetic_data_openness": "69% of researchers",
+        "regular_ai_usage": "47% regularly applying AI"
+      }
+    },
+    "team": [
+      {
+        "name": "Siddharth Jaiswal",
+        "role": "CEO",
+        "experience": "14+ years management consulting, Ex-KPMG, Global Data"
+      },
+      {
+        "name": "Shalabh Yadav",
+        "role": "CTO",
+        "experience": "16+ years AI, data, cloud, PhD Gen AI"
+      },
+      {
+        "name": "Poornachand Kalyampudi",
+        "role": "CDO",
+        "experience": "15+ years Data Science, GenAI, Ex-Cisco"
+      },
+      {
+        "name": "Jayesh Bhat",
+        "role": "Chief of Sales and Partnerships",
+        "experience": "14+ years primary research, Ex-Audi"
+      }
+    ]
+  },
+  "cost_analysis": {
+    "development_approaches": {
+      "basic_mvp": {
+        "cost_range": "$25,000 - $50,000",
+        "timeline": "8-12 weeks"
+      },
+      "medium_complexity": {
+        "cost_range": "$50,000 - $150,000",
+        "timeline": "12-16 weeks"
+      },
+      "ai_powered_saas": {
+        "cost_range": "$70,000 - $200,000",
+        "timeline": "16-24 weeks"
+      }
+    },
+    "key_components": [
+      "User Authentication & Dashboard",
+      "AI Persona Generation Engine",
+      "Survey Creation & Management",
+      "Synthetic Interview System",
+      "Data Visualization & Reporting",
+      "API Integration (Multiple LLMs)",
+      "Admin Panel & User Management"
+    ],
+    "technology_stack": {
+      "frontend": [
+        "React.js/Next.js",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "backend": [
+        "Python/Django",
+        "FastAPI",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "ai_ml": [
+        "OpenAI GPT-4",
+        "Anthropic Claude",
+        "Mistral",
+        "Custom Models"
+      ],
+      "infrastructure": [
+        "AWS/GCP",
+        "Docker",
+        "Kubernetes"
+      ],
+      "analytics": [
+        "Mixpanel",
+        "PostHog",
+        "Custom Analytics"
+      ]
+    }
+  },
+  "competitive_analysis": {
+    "direct_competitors": [
+      {
+        "name": "Synthetic Users",
+        "funding": "Unknown",
+        "focus": "User research simulation"
+      },
+      {
+        "name": "Delve AI",
+        "funding": "Unknown",
+        "focus": "AI persona generation"
+      },
+      {
+        "name": "GetWhy",
+        "funding": "$64.5M total",
+        "focus": "AI consumer insights"
+      }
+    ],
+    "adjacent_competitors": [
+      {
+        "name": "Qualtrics",
+        "market_cap": "$10B+",
+        "focus": "Survey & research platform"
+      },
+      {
+        "name": "SurveyMonkey",
+        "market_cap": "$1.5B",
+        "focus": "Online surveys"
+      },
+      {
+        "name": "Kantar",
+        "revenue": "$3B+",
+        "focus": "Market research services"
+      }
+    ],
+    "market_opportunity": {
+      "tam": "$140B (Global market research)",
+      "sam": "$76B (Quantitative/Qualitative research)",
+      "som": "$2-5B (AI-powered synthetic research)"
+    }
+  }
+}
